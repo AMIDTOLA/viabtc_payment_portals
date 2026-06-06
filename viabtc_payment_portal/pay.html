@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Payment Processing | ViaBTC Support</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .processing-container {
+            max-width: 520px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            text-align: center;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #01AFAA 0%, #019b96 100%);
+            padding: 32px 28px;
+        }
+
+        .logo-icon {
+            font-size: 52px;
+            margin-bottom: 12px;
+        }
+
+        .header h2 {
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .header p {
+            color: rgba(255,255,255,0.85);
+            font-size: 14px;
+        }
+
+        /* Content */
+        .content {
+            padding: 32px 28px;
+        }
+
+        /* Spinner */
+        .spinner-wrapper {
+            margin: 20px 0 24px 0;
+        }
+
+        .spinner {
+            width: 70px;
+            height: 70px;
+            border: 4px solid #e2e8f0;
+            border-top: 4px solid #01AFAA;
+            border-right: 4px solid #01AFAA;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Message */
+        .message {
+            margin: 24px 0 20px 0;
+        }
+
+        .message h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a2a3a;
+            margin-bottom: 12px;
+        }
+
+        .message p {
+            font-size: 14px;
+            color: #4a5a6a;
+            line-height: 1.6;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 18px;
+            margin: 20px 0;
+            border: 1px solid #e2e8f0;
+        }
+
+        .info-box p {
+            font-size: 13px;
+            color: #4a5a6a;
+            line-height: 1.5;
+        }
+
+        .info-box strong {
+            color: #01AFAA;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            width: 100%;
+            padding: 16px;
+            background: #01AFAA;
+            border: none;
+            border-radius: 60px;
+            font-size: 15px;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 12px;
+        }
+
+        .btn-primary:hover {
+            background: #019b96;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 14px;
+            background: transparent;
+            border: 2px solid #e2e8f0;
+            border-radius: 60px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #6c7a8a;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            border-color: #01AFAA;
+            color: #01AFAA;
+        }
+
+        /* Footer */
+        .footer {
+            background: #f8fafc;
+            padding: 16px 28px;
+            font-size: 11px;
+            color: #8a9aaa;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<div class="processing-container">
+    <div class="header">
+        <div class="logo-icon">⚡</div>
+        <h2>ViaBTC Support</h2>
+        <p>Priority Processing Request</p>
+    </div>
+
+    <div class="content">
+        <div class="spinner-wrapper">
+            <div class="spinner"></div>
+        </div>
+
+        <div class="message">
+            <h3>Payment is being processed</h3>
+            <p>Thank you for your payment. Your request has been received and is being reviewed by our support team.</p>
+        </div>
+
+        <div class="info-box">
+            <p>📋 <strong>Ticket #660645</strong> has been flagged for <strong>priority processing</strong>. We will get back to you shortly with an update on your password reset and 2FA reset request.</p>
+        </div>
+
+        <button class="btn-primary" id="returnBtn">
+            ← Return to Support Portal
+        </button>
+
+        <button class="btn-secondary" id="contactBtn">
+            📧 Contact Support
+        </button>
+    </div>
+
+    <div class="footer">
+        ViaBTC Customer Support · We typically respond within 24 hours
+    </div>
+</div>
+
+<script>
+    // Return button - go back to previous page
+    document.getElementById('returnBtn').addEventListener('click', function() {
+        window.history.back();
+    });
+
+    // Contact button
+    document.getElementById('contactBtn').addEventListener('click', function() {
+        window.location.href = "mailto:support@viabtc.com?subject=Priority Processing Request - Ticket #660645";
+    });
+</script>
+</body>
+</html>
